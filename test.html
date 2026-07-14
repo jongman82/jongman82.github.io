@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웃음 점수 게임</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-card">
+    <h1>😄 웃음 점수 게임</h1>
+    <p>카메라가 켜지면 10초 동안 웃는 얼굴을 보여주세요. 웃을수록 점수가 실시간으로 올라갑니다.</p>
+
+    <div class="controls">
+      <button id="startBtn">카메라 시작</button>
+      <button id="resetBtn" class="secondary">다시 하기</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <span class="label">점수</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">남은 시간</span>
+        <strong id="time">10.0s</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">미소 강도</span>
+        <strong id="smileValue">0%</strong>
+      </div>
+    </div>
+
+    <div class="camera-box">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="message" class="message">카메라를 시작해 주세요.</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
